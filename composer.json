@@ -1,11 +1,52 @@
 {
   "name": "wexample/symfony-remote-import",
+  "description": "How an application imports from its remotes: one run at a time, a source that fails reported and never in the way, each run's heartbeat beaten and what it brought told",
   "version": "1.0.1",
   "type": "library",
   "license": "MIT",
   "autoload": {
     "psr-4": {
       "Wexample\\SymfonyRemoteImport\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Wexample\\SymfonyRemoteImport\\Tests\\": "tests/"
+    }
+  },
+  "authors": [
+    {
+      "name": "weeger",
+      "email": "romain.weeger@wexample.com"
+    }
+  ],
+  "require": {
+    "php": ">=8.5",
+    "doctrine/doctrine-bundle": "^2.13 || ^3.0",
+    "symfony/console": "^7.4 || ^8.0",
+    "symfony/lock": "^7.4 || ^8.0",
+    "symfony/service-contracts": "^3.4",
+    "wexample/php-remote": ">=5.1.0",
+    "wexample/symfony-helpers": ">=21.0.0",
+    "wexample/symfony-monitoring": ">=5.0.0",
+    "wexample/symfony-remote": ">=3.1.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^13",
+    "symfony/scheduler": "^7.4 || ^8.0"
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../*",
+      "options": {
+        "symlink": true
+      }
+    }
+  ],
+  "extra": {
+    "install": {
+      "bundle_env": "all"
     }
   }
 }
