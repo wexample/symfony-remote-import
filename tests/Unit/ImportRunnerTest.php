@@ -116,10 +116,10 @@ class ImportRunnerTest extends TestCase
             $this->import(static fn (): array => throw new RuntimeException('HTTP 503'))();
             $this->fail('A run with failures raises.');
         } catch (ImportFailedException $exception) {
-            $this->assertSame('Import "reports": 2 reports — 1 call failed: second: HTTP 503', $exception->getMessage());
+            $this->assertSame('Import "reports": 2 reports — 1 failure: second: HTTP 503', $exception->getMessage());
         }
 
-        $this->assertSame([['import:reports', false, '1 call failed: second: HTTP 503']], $this->beats);
+        $this->assertSame([['import:reports', false, '1 failure: second: HTTP 503']], $this->beats);
     }
 
     public function testASourceNotConfiguredFailsTheRunToo(): void
@@ -128,6 +128,17 @@ class ImportRunnerTest extends TestCase
 
         $this->assertSame(['second: No key.'], $report->failures);
         $this->assertSame(['reports' => 2, 'values' => 0], $report->brought);
+    }
+
+    public function testWhatTheImportCannotSettleFailsTheRunToo(): void
+    {
+        $report = $this->runner->run('reports', static function (ImportContext $context): void {
+            $context->brought('reports', 2);
+            $context->fail('The report 12 names nobody known.');
+        });
+
+        $this->assertSame('2 reports — 1 failure: The report 12 names nobody known.', $report->describe());
+        $this->assertSame([['import:reports', false, '1 failure: The report 12 names nobody known.']], $this->beats);
     }
 
     public function testAReasonIsToldOnceAndAFewOnly(): void
@@ -139,7 +150,7 @@ class ImportRunnerTest extends TestCase
             }
         });
 
-        $this->assertSame('6 calls failed: source: a; source: b; source: c; and 2 more', $report->describeFailures());
+        $this->assertSame('6 failures: source: a; source: b; source: c; and 2 more', $report->describeFailures());
         $this->assertSame('nothing new — '.$report->describeFailures(), $report->describe());
     }
 

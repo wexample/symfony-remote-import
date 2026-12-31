@@ -17,7 +17,7 @@ use Wexample\PhpRemote\Interface\RemoteInterface;
  */
 final class ImportContext
 {
-    /** @var list<string> why each call that failed did, its source named */
+    /** @var list<string> why each call that failed did, its source named, and what the import told of itself */
     private array $failures = [];
 
     /** @var array<string, int> */
@@ -64,6 +64,16 @@ final class ImportContext
     }
 
     /**
+     * Tells what the import cannot settle by itself, though its sources
+     * answered: the run reads failed, and each one after it, until somebody
+     * settles it.
+     */
+    public function fail(string $reason): void
+    {
+        $this->failures[] = $reason;
+    }
+
+    /**
      * Counts what the run brings, as it brings it: `brought('reports', 12)`.
      */
     public function brought(
@@ -74,7 +84,7 @@ final class ImportContext
     }
 
     /**
-     * How the run stands: what it brought so far, and the calls that failed.
+     * How the run stands: what it brought so far, and what failed.
      */
     public function getReport(): ImportReport
     {

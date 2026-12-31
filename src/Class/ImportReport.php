@@ -3,8 +3,8 @@
 namespace Wexample\SymfonyRemoteImport\Class;
 
 /**
- * How a run of an import went: what it brought, by what it is, and why each
- * call to its sources that failed did.
+ * How a run of an import went: what it brought, by what it is, and why what
+ * failed did — a call to one of its sources, something left to be settled.
  */
 final readonly class ImportReport
 {
@@ -43,7 +43,7 @@ final readonly class ImportReport
     }
 
     /**
-     * How many calls failed and why, each reason once; empty when none did.
+     * How many failures and why, each reason once; empty when there is none.
      */
     public function describeFailures(): string
     {
@@ -56,7 +56,7 @@ final readonly class ImportReport
         $left = count($reasons) - count($told);
 
         return sprintf(
-            '%d call%s failed: %s%s',
+            '%d failure%s: %s%s',
             count($this->failures),
             1 === count($this->failures) ? '' : 's',
             implode('; ', $told),
