@@ -1,7 +1,7 @@
 {
   "name": "wexample/symfony-remote-import",
   "description": "How an application imports from its remotes: one run at a time, a source that fails reported and never in the way, each run's heartbeat beaten and what it brought told",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "type": "library",
   "license": "MIT",
   "autoload": {
